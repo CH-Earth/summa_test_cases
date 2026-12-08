@@ -51,7 +51,10 @@ keys:
   for `multiGruTestCases` and 1 otherwise. Set it explicitly for a domain that
   doesn't have at least 25 GRUs, e.g. `gulkana_wolverine` (2 GRUs: the Gulkana
   and Wolverine glacier basins, glacier-enabled decisions, merged into one
-  6-HRU/2-GRU domain so both can be exercised in a single run).
+  6-HRU/2-GRU domain so both can be exercised in a single run). Its
+  `coldState.nc` is a spun-up state (30 repeats of WY2009, from
+  summa_glacier_workflow's `runs/spinup.py`), so the soil starts thawed where the
+  climate allows rather than as a frozen 4 m column.
 * `"excluded_solvers"` - `Solver` values this test doesn't support. `run`
   skips the test with an error instead of generating a file manager for it.
   `gulkana_wolverine` excludes `"v3"`: `v3` (an older SUMMA build) doesn't
